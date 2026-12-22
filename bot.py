@@ -1,3 +1,4 @@
+import os
 from groq import Groq
 import chainlit as cl
 from typing import Dict, List
@@ -7,7 +8,7 @@ from sentence_transformers import SentenceTransformer
 
 class DocumentChatbot:
     def __init__(self):
-        self.groq_client = Groq(api_key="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")
+        self.groq_client = Groq(api_key=os.environ["GROQ_API_KEY"])
         self.embedder = SentenceTransformer('paraphrase-MiniLM-L6-v2')
         self.conversation_history = []
         self.connect_to_milvus()
